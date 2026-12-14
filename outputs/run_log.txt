@@ -1,0 +1,33 @@
+Uctan uca pulse-Doppler radar + cok hedef takibi
+
+=== Radar parametreleri ===
+fc = 3.00 GHz, lambda = 0.100 m, B = 8.0 MHz, Tp = 20.0 us, TB = 160
+PRF = 10.0 kHz, N = 64 darbe, CPI = 6.40 ms, fs = 10.0 MHz
+Menzil cozunurlugu = 18.74 m (hucre 14.99 m), belirsiz menzil = 15.0 km, enstrumante = 12.01 km
+Hiz hucresi = 7.81 m/s, belirsiz hiz = +-249.8 m/s
+Huzme = 5.0 deg x 12 (sektor +-30 deg), es zamanli DBF alici huzmeleri
+SNR butcesi (1 m^2, 10 km): tek darbe -7.0 dB + sikistirma 22.1 dB + Doppler 16.7 dB = 31.8 dB
+MTI = dc, Doppler penceresi = hamming, menzil penceresi = taylor
+
+  tarama   1/60:  22 ham tespit -> 12 birlesik
+  tarama  11/60:  19 ham tespit -> 10 birlesik
+  tarama  21/60:  29 ham tespit -> 11 birlesik
+  tarama  31/60:  31 ham tespit -> 11 birlesik
+  tarama  41/60:  20 ham tespit -> 11 birlesik
+  tarama  51/60:  46 ham tespit -> 18 birlesik
+  tarama  60/60:  51 ham tespit -> 20 birlesik
+
+Olcum kalibrasyonu (dogru tespitler, beklenen ~1): E[e_r^2/s_r^2]=0.22  E[e_az^2/s_az^2]=0.93  E[e_rr^2/s_rr^2]=0.62  (n=342)
+Sinyal isleme (gercek kosu): tarama basina 47.73 ms (12 huzme x Sigma/Delta), CPI = 6.40 ms
+
+=== Tespit basarimi (1 MC kosusu) ===
+Pd (kapsamdaki gercek hedefler) = 0.870, birlesik yanlis tespit / tarama = 5.75
+
+=== Takip basarimi (ortalama, 1 MC) ===
+Izleyici     OSPA[m]  RMSEp[m]     RMSEv   Kapsama  YanlisIz/t   IDdegis   adim[us]
+EKF+GNN         58.3      11.9      8.57     0.893        0.18       4.0      214.8
+EKF+JPDA        55.3      13.0      9.66     0.903        0.17       5.0      205.5
+IMM+GNN         47.9       7.7      3.85     0.913        0.23       0.0      290.2
+IMM+JPDA        47.8       7.5      3.17     0.913        0.23       0.0      266.5
+
+Ciktilar: outputs/run

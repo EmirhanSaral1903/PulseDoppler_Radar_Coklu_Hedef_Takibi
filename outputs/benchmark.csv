@@ -1,0 +1,44 @@
+stage,threads,mean_us,median_us,p95_us,gflops
+cpu_reference_1e8_adds_s,20,1.20576e+06,,,
+Darbe sikistirma (FFT-MF-IFFT),1,5870.79,5837.8,6703.9,2.58983
+MTI (DC izdusumu),1,464.629,433.8,658.6,1.76533
+Kose donusu + Doppler FFT,1,1902.94,1856.6,2437.9,0.808179
+Guc |x|^2,1,91.372,67.2,224.7,1.68314
+CA-CFAR menzil (integral goruntu),1,1982.29,1835.1,2896.2,0
+OS-CFAR menzil (nth_element),1,58103.3,57150,67042.9,0
+Tespit cikarimi + monopuls,1,140.062,118.4,336,0
+TAM ZINCIR: 1 huzme (Sigma+Delta),1,20733.4,20456.4,25614.6,1.615
+CPI_all_beams,1,248801,,,
+CPI_budget,1,6400,,,
+Darbe sikistirma (FFT-MF-IFFT),20,3226.47,3194,4376.2,4.71238
+MTI (DC izdusumu),20,299.508,281.7,640,2.73857
+Kose donusu + Doppler FFT,20,2170.15,2107.6,3297.4,0.708669
+Guc |x|^2,20,82.761,66,101.6,1.85827
+CA-CFAR menzil (integral goruntu),20,1487.29,1414.7,2236.6,0
+OS-CFAR menzil (nth_element),20,12104.9,11926.6,14514.4,0
+Tespit cikarimi + monopuls,20,136.815,118.1,240.8,0
+TAM ZINCIR: 1 huzme (Sigma+Delta),20,16341.6,16554.1,19129.4,2.04904
+CPI_all_beams,20,196099,,,
+CPI_budget,20,6400,,,
+CPI_all_beams_parallel,20,51409.1,51033.6,54318.5,7.81602
+required_streaming_gflops,0,62.7835,,,
+track_EKF+GNN_N5,1,166.67,,,
+track_IMM+GNN_N5,1,229.27,,,
+track_EKF+JPDA_N5,1,120.21,,,
+track_IMM+JPDA_N5,1,135.53,,,
+track_EKF+GNN_N10,1,342.17,,,
+track_IMM+GNN_N10,1,356.54,,,
+track_EKF+JPDA_N10,1,222.29,,,
+track_IMM+JPDA_N10,1,287.23,,,
+track_EKF+GNN_N20,1,721.61,,,
+track_IMM+GNN_N20,1,797.66,,,
+track_EKF+JPDA_N20,1,402.3,,,
+track_IMM+JPDA_N20,1,508.78,,,
+track_EKF+GNN_N50,1,4353.48,,,
+track_IMM+GNN_N50,1,4295.39,,,
+track_EKF+JPDA_N50,1,1362.75,,,
+track_IMM+JPDA_N50,1,1644.6,,,
+track_EKF+GNN_N100,1,24343,,,
+track_IMM+GNN_N100,1,24967.3,,,
+track_EKF+JPDA_N100,1,4174.14,,,
+track_IMM+JPDA_N100,1,5205.08,,,

@@ -1,0 +1,49 @@
+=== Performans olcumu (100 tekrar) ===
+Veri kubu: 64 darbe x 1000 ornek (kompleks float), FFT boyu 2048, RD harita 64 x 801
+CPI suresi = 6.400 ms, huzme sayisi = 12, kanal = 2 (Sigma, Delta)
+Giris veri hizi = 240 MS/s kompleks = 1920 MB/s (12 huzme x 2 kanal x 1000 ornek x PRF)
+
+CPU referansi: 1e8 bagimli toplama = 1.206 s (20 mantiksal cekirdek)
+
+--- 1 is parcacigi ---
+Asama (tek huzme, tek kanal)          ort[us]     medyan        p95  GFLOP/s
+Darbe sikistirma (FFT-MF-IFFT)         5870.8     5837.8     6703.9     2.59
+MTI (DC izdusumu)                       464.6      433.8      658.6     1.77
+Kose donusu + Doppler FFT              1902.9     1856.6     2437.9     0.81
+Guc |x|^2                                91.4       67.2      224.7     1.68
+CA-CFAR menzil (integral goruntu)      1982.3     1835.1     2896.2     0.00
+OS-CFAR menzil (nth_element)          58103.3    57150.0    67042.9     0.00
+Tespit cikarimi + monopuls              140.1      118.4      336.0     0.00
+TAM ZINCIR: 1 huzme (Sigma+Delta)     20733.4    20456.4    25614.6     1.62
+
+>> CPI basina islem (12 huzme): 248.80 ms  |  CPI = 6.40 ms  |  doluluk = %3888  -> gercek zamanli DEGIL (surekli akista)
+>> Tarama periyodu 1.0 s icinde tek CPI isleniyorsa doluluk = %24.880
+
+--- 20 is parcacigi ---
+Asama (tek huzme, tek kanal)          ort[us]     medyan        p95  GFLOP/s
+Darbe sikistirma (FFT-MF-IFFT)         3226.5     3194.0     4376.2     4.71
+MTI (DC izdusumu)                       299.5      281.7      640.0     2.74
+Kose donusu + Doppler FFT              2170.2     2107.6     3297.4     0.71
+Guc |x|^2                                82.8       66.0      101.6     1.86
+CA-CFAR menzil (integral goruntu)      1487.3     1414.7     2236.6     0.00
+OS-CFAR menzil (nth_element)          12104.9    11926.6    14514.4     0.00
+Tespit cikarimi + monopuls              136.8      118.1      240.8     0.00
+TAM ZINCIR: 1 huzme (Sigma+Delta)     16341.6    16554.1    19129.4     2.05
+
+>> CPI basina islem (12 huzme): 196.10 ms  |  CPI = 6.40 ms  |  doluluk = %3064  -> gercek zamanli DEGIL (surekli akista)
+>> Tarama periyodu 1.0 s icinde tek CPI isleniyorsa doluluk = %19.610
+
+=== CPI (tum huzmeler paralel, 20 is parcacigi) ===
+Sure: ort 51.41 ms, p95 54.32 ms | CPI 6.40 ms | doluluk %803
+Surekli akis icin gereken: 62.8 GFLOP/s, elde edilen: 7.82 GFLOP/s -> gercek zamanda islenebilen huzme sayisi ~ 1.5 / 12
+Arama zamanlamasi (tarama basina 1 CPI, 1.0 s): doluluk %5.14 -> gercek zamanli
+
+=== Takip adimi suresi (hedef sayisina gore) ===
+   hedef      EKF+GNN      IMM+GNN     EKF+JPDA     IMM+JPDA
+       5        166.7        229.3        120.2        135.5  [us]
+      10        342.2        356.5        222.3        287.2  [us]
+      20        721.6        797.7        402.3        508.8  [us]
+      50       4353.5       4295.4       1362.8       1644.6  [us]
+     100      24343.0      24967.3       4174.1       5205.1  [us]
+
+Sonuclar: outputs/benchmark.csv

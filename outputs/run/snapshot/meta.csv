@@ -1,0 +1,12 @@
+key,value
+frame,28
+t,28
+range_bin,14.9896
+prf,10000
+lambda,0.0999308
+num_doppler,64
+num_beams,12
+beamwidth_deg,5
+fs,1e+07
+pfa,1e-06
+cfar,ca
