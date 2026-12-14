@@ -1,5 +1,2 @@
 build/
 __pycache__/
-# Yeniden uretilebilir ikili ciktilar (radar_sim / realdata.py ile)
-outputs/**/*.npy
-outputs/**/*.bin
