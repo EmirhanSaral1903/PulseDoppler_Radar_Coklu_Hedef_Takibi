@@ -287,3 +287,7 @@ python/               visualize.py, realdata.py
 docs/gercek_veri.md   TI kartı maliyeti, veri setleri, doğrulama planı
 outputs/              CSV/NPY çıktılar ve figures/
 ```
+
+## Lisans
+
+Kod [MIT](LICENSE) lisansıyla dağıtılır. Üçüncü taraf veri setleri ve kütüphaneler kendi lisanslarına tabidir.
